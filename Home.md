@@ -2,7 +2,7 @@
 
 Heronite is a fast native game launcher for Linux and Windows, written in Rust. It brings Steam, Epic Games, GOG, Amazon Games, Battle.net, EA app, Ubisoft Connect, Rockstar Games, emulated, native Linux, and Windows games into one Collection, records every session, and has a controller-first console mode.
 
-**[Download the latest release](https://github.com/RafaelGoulartB/Heronite/releases/latest)**
+**[Website](https://heronite.app)** · **[Download the latest release](https://github.com/RafaelGoulartB/Heronite/releases/latest)**
 
 ## Start here
 

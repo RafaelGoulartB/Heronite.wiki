@@ -25,4 +25,4 @@
 - [[Translating]]
 - [CONTRIBUTING.md](https://github.com/RafaelGoulartB/Heronite/blob/main/CONTRIBUTING.md)
 
-[⬇ Download](https://github.com/RafaelGoulartB/Heronite/releases/latest)
+[🌐 Website](https://heronite.app) · [⬇ Download](https://github.com/RafaelGoulartB/Heronite/releases/latest)
