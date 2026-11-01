@@ -6,7 +6,6 @@ On the first start, with an empty Collection, Heronite looks around by itself:
 
 - **Steam:** your installed Steam games come in, no login needed.
 - **Emulators and ROMs:** installed emulators are detected, and common ROM folders (like `~/ROMs` or `~/Emulation/roms`) are scanned. See [[Emulation]].
-- **Heroic (Linux):** if you used Heroic, its data is copied once so your Epic, GOG, and Amazon logins and games carry over. Heroic's own files are only read, never changed.
 
 ## Add your stores
 
