@@ -16,7 +16,7 @@ mysource/
 
 Nothing else may be in the package: no other files, no folders, no links. Limits: `source.toml` 64 KB, `source.js` 512 KB, `README.md` 64 KB, the icon 256 KB, the zip 2 MB.
 
-The repository has two complete examples in `extensions/`: **wikipedia** (a details source asked only when the others lack the game) and **pcgamingwiki** (an extras source that finds games by their Steam id).
+The repository has three complete examples in `extensions/`: **wikipedia** (a details source asked only when the others lack the game), **pcgamingwiki** (an extras source that finds games by their Steam id), and **vndb** (the Visual Novel Database: a fallback source for visual novels, with settings, adult pictures, aliases, and a busy service handled). All three are in **Get more sources**.
 
 ## Your first extension
 
@@ -162,14 +162,18 @@ Called to find a game automatically (the app takes the best hit and reads it wit
   year: 2011,                // optional
   platform: "PC",            // optional
   thumb: "https://images.example.net/12345.jpg", // optional, on your hosts
+  adult: true,               // optional: the thumb is adult
+  altTitle: "ポータル2",      // optional: another name of it (another script, an alias)
   confidence: 1,             // optional, 0..1
   matchedBy: { id: "steam" } // optional, see below
 }
 ```
 
+`altTitle` is shown beside the title in search results. `adult: true` hides the thumbnail unless the user allows adult covers.
+
 How sure a match is decides whether it is saved or sent to review:
 
-- **By title** (the default): sure only when `title` equals the game's title once normalised the app's way (`ctx.normalize`), and `confidence`, when given, is at least 0.75. A script cannot claim more. Several hits with the game's title ("Doom" of 1993 and of 2016) are guesses, unless the game's record has a year and exactly one of them has it.
+- **By title** (the default): sure only when `title` or `altTitle` equals the game's title once normalised the app's way (`ctx.normalize`), and `confidence`, when given, is at least 0.75. A script cannot claim more. A source that knows a game by many names (titles in several scripts, aliases) puts the one that is the game's title, when it is not the one it shows, in `altTitle`. Several hits with the game's title ("Doom" of 1993 and of 2016) are guesses, unless the game's record has a year and exactly one of them has it.
 - **`matchedBy: { id: "steam" }`**: you found it by one of `game.ids`. Sure, if the game has that id.
 - **`matchedBy: { hash: "md5" }`**: by one of `game.hashes`. Sure, if the game has that hash.
 
@@ -245,11 +249,13 @@ ctx.date.parse("April 18, 2011");    // "2011-04-18", "2011-04", or null
 ctx.normalize("Pokémon: Red!");      // the app's title key, to compare titles like the app does
 ctx.language;                        // the interface language: "en", "pt-BR", "de"…
 ctx.log("found 3 pages");            // a line in the app's log
+throw ctx.unreachable("busy");        // the service cannot be asked now: not a failure
 ```
 
 - Requests carry Heronite's user agent; a script cannot set `User-Agent`, `Host`, and the like.
 - An HTTP error status is not an exception: check `r.status`.
 - A request that cannot reach the service (offline, DNS, timeout) throws. If the call ends with that error, the lookup counts as "unreachable", not as a failure of your script.
+- When the service answers but cannot be asked now (a 429 asking to slow down, a 503), `throw ctx.unreachable(message)`: the call ends as unreachable, exactly like a request that got no answer. The game is asked again later and it never counts towards "Stopped after errors". A plain error of your own, even with the same words, is a failure. `r.headers["retry-after"]` says how long the service asked to wait; a script has no timers, but a second try waits its turn at the manifest's rate.
 - Requests go out at the manifest's `rate`. A request whose turn would come after the call's time limit is not sent: the call ends as unreachable, so a slow rate never turns into failures.
 
 ## Limits
@@ -316,4 +322,4 @@ cargo run -p heronite-metadata-ext --example run -- path/to/mysource test
 
 ## Versions
 
-`api` is the version of everything on this page. Heronite reads manifests of its version and older ones; a manifest with a higher `api` is refused ("made for a newer Heronite"). Additions that old scripts do not notice (a new `ctx` helper, a new optional key) keep the number; a change that would break a script raises it. Version 1 is the first.
+`api` is the version of everything on this page. Heronite reads manifests of its version and older ones; a manifest with a higher `api` is refused ("made for a newer Heronite"). Additions that old scripts do not notice (a new `ctx` helper such as `ctx.unreachable`, a new optional key such as a hit's `altTitle`) keep the number; a change that would break a script raises it. Version 1 is the first.
