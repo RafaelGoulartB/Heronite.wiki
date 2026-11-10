@@ -14,9 +14,9 @@ mysource/
 └── icon.png      optional (or icon.svg)
 ```
 
-Nothing else may be in the package: no other files, no folders, no links. Limits: `source.toml` 64 KB, `source.js` 512 KB, `README.md` 64 KB, the icon 256 KB, the zip 2 MB.
+Nothing else may be in the package: no other files, no folders, no links. Installed extensions are kept in Heronite's data folder (see [[Files and Folders]]), under `extensions/metadata/<id>/`. Metadata extensions live under `metadata/`, in the repository and on disk, because other kinds of extensions may come later, each in a folder of its own. Limits: `source.toml` 64 KB, `source.js` 512 KB, `README.md` 64 KB, the icon 256 KB, the zip 2 MB.
 
-The repository has two complete examples in `extensions/`: **wikipedia** (a details source asked only when the others lack the game) and **vndb** (the Visual Novel Database: a fallback source for visual novels, with settings, adult pictures, aliases, and a busy service handled). Both are in **Get more sources**.
+The repository has two complete examples in `extensions/metadata/`: **wikipedia** (a details source asked only when the others lack the game) and **vndb** (the Visual Novel Database: a fallback source for visual novels, with settings, adult pictures, aliases, and a busy service handled). Both are in **Get more sources**.
 
 ## Your first extension
 
@@ -295,9 +295,9 @@ What a user should know: an extension sends the game's title and ids, and what t
 ## Sharing it
 
 - **As a file:** zip the folder (the files at the top, or in one folder at the top). Anyone can install it with **Install from a file…**; the installer says "Installed from a file: nobody checked this source".
-- **In Heronite's list:** open a pull request that adds your folder under `extensions/` (named after the id, with a `README.md`) and regenerates the list:
+- **In Heronite's list:** open a pull request that adds your folder under `extensions/metadata/` (named after the id, with a `README.md`) and regenerates the list:
   ```bash
-  python3 scripts/extensions-index.py           # rewrites extensions/index.json
+  python3 scripts/extensions-index.py           # rewrites extensions/metadata/index.json
   python3 scripts/extensions-index.py --check   # what the tests check
   ```
   Once merged it shows in **Get more sources** for everyone, marked "From the Heronite list". Heronite checks that the files people download are exactly the ones in the list (SHA-256 and size).
