@@ -31,5 +31,6 @@ Heronite is a fast native game launcher for Linux and Windows, written in Rust. 
 ## Contributing
 
 - [[Translating]]: add or improve a language.
+- [[Writing Metadata Extensions]]: add a metadata source of your own, in JavaScript (coming after 1.5.0).
 - [CONTRIBUTING.md](https://github.com/RafaelGoulartB/Heronite/blob/main/CONTRIBUTING.md): build from source, code style, and releases.
 - [Report a bug](https://github.com/RafaelGoulartB/Heronite/issues/new/choose) or [ask in Discussions](https://github.com/RafaelGoulartB/Heronite/discussions).

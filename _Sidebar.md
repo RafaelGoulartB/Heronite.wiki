@@ -23,6 +23,7 @@
 
 **Contribute**
 - [[Translating]]
+- [[Writing Metadata Extensions]]
 - [CONTRIBUTING.md](https://github.com/RafaelGoulartB/Heronite/blob/main/CONTRIBUTING.md)
 
 [🌐 Website](https://heronite.app) · [⬇ Download](https://github.com/RafaelGoulartB/Heronite/releases/latest)
