@@ -16,7 +16,7 @@ mysource/
 
 Nothing else may be in the package: no other files, no folders, no links. Limits: `source.toml` 64 KB, `source.js` 512 KB, `README.md` 64 KB, the icon 256 KB, the zip 2 MB.
 
-The repository has three complete examples in `extensions/`: **wikipedia** (a details source asked only when the others lack the game), **pcgamingwiki** (an extras source that finds games by their Steam id), and **vndb** (the Visual Novel Database: a fallback source for visual novels, with settings, adult pictures, aliases, and a busy service handled). All three are in **Get more sources**.
+The repository has two complete examples in `extensions/`: **wikipedia** (a details source asked only when the others lack the game) and **vndb** (the Visual Novel Database: a fallback source for visual novels, with settings, adult pictures, aliases, and a busy service handled). Both are in **Get more sources**.
 
 ## Your first extension
 
