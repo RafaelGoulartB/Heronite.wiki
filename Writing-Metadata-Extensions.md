@@ -1,7 +1,5 @@
 # Writing Metadata Extensions
 
-> **Not in a release yet.** Metadata extensions come with the first version of Heronite after 1.5.0. This page describes them ahead of that release.
-
 A metadata extension adds a source to **Settings → Metadata**: a site or a database that gives games their description, dates, genres, covers, or other facts. Once installed it works like the built-in sources: it can be switched on and off, ordered, configured, searched, and pinned, and it is asked by the same fetches, updates, and reviews.
 
 An extension is a folder with two text files, shared as a zip of that folder:
